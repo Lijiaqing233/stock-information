@@ -1,0 +1,19 @@
+services:
+  backend:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: go run ./cmd/api
+    ports:
+      - "8080:8080"
+
+  ai-service:
+    image: python:3.11
+    working_dir: /app
+    volumes:
+      - ./ai-service:/app
+    command: python -m app.main
+    ports:
+      - "8000:8000"
+
